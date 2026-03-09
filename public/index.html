@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Tracker Pro | Generate & Track</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- QRCode.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>QR Tracker <span>Pro</span></h1>
+            <p>Generate dynamically tracked QR codes instantly.</p>
+        </header>
+
+        <main class="glass-card">
+            <form id="url-form">
+                <div class="input-group">
+                    <input type="url" id="url-input" placeholder="https://example.com" required autocomplete="url">
+                    <button type="submit" id="generate-btn">
+                        <span>Generate</span>
+                        <div class="spinner hidden" id="loading-spinner"></div>
+                    </button>
+                </div>
+            </form>
+
+            <div id="result-area" class="result-area hidden">
+                <div class="qr-container">
+                    <div id="qrcode"></div>
+                    <div class="qr-glow"></div>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <span class="stat-label">Total Scans</span>
+                        <span class="stat-value" id="scan-count">0</span>
+                    </div>
+                    
+                    <div class="link-box">
+                        <p class="link-label">Tracking URL:</p>
+                        <a href="#" id="short-url" target="_blank" rel="noopener noreferrer">...</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Built for the Bounty Challenge</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
